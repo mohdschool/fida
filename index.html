@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جدول امتحانات دبلوم التعليم العام 2024/2025</title>
+    <title>تعليمات ورسالة مركزعمر بن مسعود للبنين لامتحانات دبلوم التعليم العام 2026/2027</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -588,6 +588,28 @@
             border-radius: 3px;
             font-weight: 600;
         }
+    
+        /* المحافظة على محاذاة عمود العد التنازلي داخل الجدول */
+        .exam-table td.countdown {
+            display: table-cell;
+            vertical-align: middle;
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            min-width: 230px;
+        }
+        .exam-table td.countdown i { margin-left: 5px; }
+        .exam-table td.countdown.exam-ended { color: var(--success-color); }
+        .exam-table tr:not(.holiday) td:nth-child(4) { white-space: nowrap; }
+        .exam-table tr[data-exam-date] td:nth-child(2) { white-space: nowrap; }
+        .exam-table tr[data-exam-date] td:nth-child(3) strong { line-height: 1.6; }
+        @media (max-width: 576px) {
+            .exam-table { min-width: 700px; }
+            .exam-table td.countdown { min-width: 180px; font-size: 0.95rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .header-bg, .timer-active, .exam-table tbody tr { animation: none; }
+        }
+
     </style>
 </head>
 <body>
@@ -596,8 +618,8 @@
             <div class="header-bg"></div>
             <div class="header-content">
                 <h1>جدول امتحانات دبلوم التعليم العام</h1>
-                <div class="school-name">أكاديمية ملهم التعليمية</div>
-                <div class="header-meta">الفصل الدراسي الأول - الدور الأول 2025/2026 م</div>
+                <div class="school-name">مركز عمر بن مسعود للبنين</div>
+                <div class="header-meta">الفصل الدراسي الأول - الدور الأول 2026/2027 م</div>
                 
                 <div class="header-time-date">
                     <div class="header-time" id="currentTime">
@@ -606,7 +628,7 @@
                     </div>
                     <div class="header-date" id="currentDate">
                         <i class="fas fa-calendar-alt"></i>
-                        <span>الأحد، ١ يناير ٢٠٢٣</span>
+                        <span>—</span>
                     </div>
                 </div>
                 
@@ -635,114 +657,134 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr id="exam1">
-                        <td>الأربعاء</td>
-                        <td>31/12/2025</td>
+                    <tr id="exam1" data-exam-date="2026-12-31">
+                        <td>الخميس</td>
+                        <td>31/12/2026</td>
+                        <td><strong>الرياضيات الأساسية<br>الرياضيات المتقدمة</strong></td>
+                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
+                        <td class="countdown" id="countdown1"><span>جارٍ احتساب الوقت…</span></td>
+                    </tr>
+                    <tr class="holiday">
+                        <td>الجمعة</td>
+                        <td>1/1/2027</td>
+                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
+                    </tr>
+                    <tr class="holiday">
+                        <td>السبت</td>
+                        <td>2/1/2027</td>
+                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
+                    </tr>
+                    <tr id="exam2" data-exam-date="2027-01-03">
+                        <td>الأحد</td>
+                        <td>3/1/2027</td>
                         <td><strong>اللغة العربية</strong></td>
                         <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown1"></td>
+                        <td class="countdown" id="countdown2"><span>جارٍ احتساب الوقت…</span></td>
                     </tr>
-                    <tr id="exam2">
-                        <td>الخميس</td>
-                        <td>1/1/2026</td>
-                        <td><strong>التربية الإسلامية</strong></td>
-                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown2"></td>
-                    </tr>
-                      <tr class="holiday">
-                        <td>الجمعة</td>
-                        <td>2/1/2026</td>
-                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
-                    </tr>
-                    <tr class="holiday">
-                        <td>السبت</td>
-                        <td>3/1/2026</td>
-                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
-                    </tr>
-                    <tr id="exam3">
-                        <td>الأحد</td>
-                        <td>4/1/2026</td>
-                        <td><strong>الرياضيات الأساسية / الرياضيات المتقدمة</strong></td>
-                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown3"></td>
-                    </tr>
-                    <tr id="exam4">
-                        <td>الاثنين</td>
-                        <td>5/1/2026</td>
-                        <td><strong>التاريخ (العالم من حولي) </strong></td>
-                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown4"></td>
-                    </tr>
-                    <tr id="exam5">
-                        <td>الثلاثاء</td>
-                        <td>6/1/2026</td>
-                        <td><strong>الكيمياء </strong></td>
-                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown5"></td>
-                    </tr>
-                      <tr id="exam6">
-                        <td>الأربعاء</td>
-                        <td>7/1/2026</td>
-                        <td><strong>الكيمياء </strong></td>
-                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown5"></td>
-                    </tr>
-                     <tr id="exam7">
-                        <td>الخميس</td>
-                        <td>8/1/2026</td>
-                        <td><strong>الأحياء </strong></td>
-                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown5"></td>
-                    </tr>
-                    <tr class="holiday">
-                        <td>الجمعة</td>
-                        <td>9/1/2026</td>
-                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
-                    </tr>
-                    <tr class="holiday">
-                        <td>السبت</td>
-                        <td>10/1/2026</td>
-                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
-                    </tr>
-                    <tr class="holiday">
-                        <td>الأحد</td>
-                        <td>11/1/2026</td>
-                        <td colspan="3"><strong>يوم تولي جلالة السلطان المعظم مقاليد الجكم في البلاد </strong></td>
-                    </tr>
-                    <tr id="exam8">
+                    <tr id="exam3" data-exam-date="2027-01-04">
                         <td>الإثنين</td>
-                        <td>12/1/2026</td>
-                        <td><strong>الفيزياء</strong></td>
+                        <td>4/1/2027</td>
+                        <td><strong>التاريخ (العالم من حولي)</strong></td>
                         <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown7"></td>
+                        <td class="countdown" id="countdown3"><span>جارٍ احتساب الوقت…</span></td>
                     </tr>
-                    <tr id="exam9">
+                    <tr class="holiday">
                         <td>الثلاثاء</td>
-                        <td>13/1/2026</td>
-                        <td><strong>العلوم والبيئة</strong></td>
-                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown8"></td>
+                        <td>5/1/2027</td>
+                        <td colspan="3"><strong>لا يوجد امتحان حسب الجدول</strong></td>
                     </tr>
-                    <tr id="exam9">
+                    <tr id="exam4" data-exam-date="2027-01-06">
                         <td>الأربعاء</td>
-                        <td>14/1/2026</td>
-                        <td><strong>اللغة الإنجليزية</strong></td>
+                        <td>6/1/2027</td>
+                        <td><strong>الأحياء</strong></td>
                         <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown9"></td>
+                        <td class="countdown" id="countdown4"><span>جارٍ احتساب الوقت…</span></td>
                     </tr>
-                    <tr id="exam10">
+                    <tr id="exam5" data-exam-date="2027-01-07">
                         <td>الخميس</td>
-                        <td>15/1/2026</td>
+                        <td>7/1/2027</td>
                         <td><strong>الدراسات الاجتماعية (هذا وطني)</strong></td>
                         <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
-                        <td class="countdown" id="countdown10"></td>
+                        <td class="countdown" id="countdown5"><span>جارٍ احتساب الوقت…</span></td>
+                    </tr>
+                    <tr class="holiday">
+                        <td>الجمعة</td>
+                        <td>8/1/2027</td>
+                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
+                    </tr>
+                    <tr class="holiday">
+                        <td>السبت</td>
+                        <td>9/1/2027</td>
+                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
+                    </tr>
+                    <tr id="exam6" data-exam-date="2027-01-10">
+                        <td>الأحد</td>
+                        <td>10/1/2027</td>
+                        <td><strong>الفيزياء</strong></td>
+                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
+                        <td class="countdown" id="countdown6"><span>جارٍ احتساب الوقت…</span></td>
+                    </tr>
+                    <tr id="exam7" data-exam-date="2027-01-11">
+                        <td>الإثنين</td>
+                        <td>11/1/2027</td>
+                        <td><strong>العلوم البيئية</strong></td>
+                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
+                        <td class="countdown" id="countdown7"><span>جارٍ احتساب الوقت…</span></td>
+                    </tr>
+                    <tr id="exam8" data-exam-date="2027-01-12">
+                        <td>الثلاثاء</td>
+                        <td>12/1/2027</td>
+                        <td><strong>اللغة الإنجليزية</strong></td>
+                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
+                        <td class="countdown" id="countdown8"><span>جارٍ احتساب الوقت…</span></td>
+                    </tr>
+                    <tr class="holiday">
+                        <td>الأربعاء</td>
+                        <td>13/1/2027</td>
+                        <td colspan="3"><strong>لا يوجد امتحان حسب الجدول</strong></td>
+                    </tr>
+                    <tr class="holiday">
+                        <td>الخميس</td>
+                        <td>14/1/2027</td>
+                        <td colspan="3"><strong>لا يوجد امتحان حسب الجدول</strong></td>
+                    </tr>
+                    <tr class="holiday">
+                        <td>الجمعة</td>
+                        <td>15/1/2027</td>
+                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
+                    </tr>
+                    <tr class="holiday">
+                        <td>السبت</td>
+                        <td>16/1/2027</td>
+                        <td colspan="3"><strong>إجازة نهاية الأسبوع</strong></td>
+                    </tr>
+                    <tr id="exam9" data-exam-date="2027-01-17">
+                        <td>الأحد</td>
+                        <td>17/1/2027</td>
+                        <td><strong>الكيمياء</strong></td>
+                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
+                        <td class="countdown" id="countdown9"><span>جارٍ احتساب الوقت…</span></td>
+                    </tr>
+                    <tr id="exam10" data-exam-date="2027-01-18">
+                        <td>الإثنين</td>
+                        <td>18/1/2027</td>
+                        <td><strong>التربية الإسلامية</strong></td>
+                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
+                        <td class="countdown" id="countdown10"><span>جارٍ احتساب الوقت…</span></td>
+                    </tr>
+                    <tr id="exam11" data-exam-date="2027-01-19">
+                        <td>الثلاثاء</td>
+                        <td>19/1/2027</td>
+                        <td><strong>الجغرافيا والتقنيات الحديثة</strong></td>
+                        <td><span class="highlight">8:00 صباحًا - 11:00 صباحًا</span></td>
+                        <td class="countdown" id="countdown11"><span>جارٍ احتساب الوقت…</span></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
         <footer>
-            <p>تم إنشاء الجدول بواسطة <strong>أكاديمية ملهم التعليمية</strong> - جميع الحقوق محفوظة &copy; 2025</p>
+            <p>تم إنشاء الجدول بواسطة <strong>مركز عمر بن مسعود للبنين</strong> - جميع الحقوق محفوظة &copy; 2026</p>
         </footer>
     </div>
 
@@ -778,53 +820,39 @@
         <div class="modal-content">
             <span class="close">&times;</span>
             <h2>رسالة المركز</h2>
-            <p>انطلاقًا من الإيمان العميق برسالة التعليم، وتجسيدًا لقيم المسؤولية الوطنية، يضطلع مركز عمر بن مسعود للتعليم الأساسي بشرف إدارة امتحانات دبلوم التعليم العام – الدور الأول – للعام الدراسي 2024 / 2025م، واضعًا نصب عينيه أن هذا الاستحقاق ليس مجرد إجراءٍ إداري، بل هو واجب تربوي سامٍ، وأمانة في أعناق القائمين عليه.<p>
+            <p>انطلاقًا من الإيمان العميق برسالة التعليم، وتجسيدًا لقيم المسؤولية الوطنية، يضطلع مركز عمر بن مسعود للبنين بشرف إدارة امتحانات دبلوم التعليم العام – الدور الأول – للعام الدراسي 2026 / 2027م، واضعًا نصب عينيه أن هذا الاستحقاق ليس مجرد إجراءٍ إداري، بل هو واجب تربوي سامٍ، وأمانة في أعناق القائمين عليه.</p>
 
-<p>نؤمن بأن العدالة والشفافية والانضباط هي الركائز التي تبنى عليها الثقة، وتحفظ بها هيبة الامتحان ومصداقية النظام التعليمي، كما نؤمن أن شراكتنا مع المراقبين والمساعدين وكافة أعضاء الهيئة المشرفة هي جوهر النجاح وروح الإنجاز.<p>
+<p>نؤمن بأن العدالة والشفافية والانضباط هي الركائز التي تبنى عليها الثقة، وتحفظ بها هيبة الامتحان ومصداقية النظام التعليمي، كما نؤمن أن شراكتنا مع المراقبين والمساعدين وكافة أعضاء الهيئة المشرفة هي جوهر النجاح وروح الإنجاز.</p>
 
-<p>من هذا المنطلق، فإن المركز يسعى لتوفير بيئة امتحانية آمنة ومنظمة، تضمن تكافؤ الفرص لأبنائنا الطلبة، وتُجسد رؤية سلطنة عمان في الارتقاء بجودة التعليم ومخرجاته.<p>
+<p>من هذا المنطلق، فإن المركز يسعى لتوفير بيئة امتحانية آمنة ومنظمة، تضمن تكافؤ الفرص لأبنائنا الطلبة، وتُجسد رؤية سلطنة عمان في الارتقاء بجودة التعليم ومخرجاته.</p>
 
-<p>فليكن شعارنا:<p>
-   <p> <strong>"الرقابة أمانة، والانضباط التزام، والإتقان هوية"</strong>.<p>
+<p>فليكن شعارنا:</p>
+   <p> <strong>"الرقابة أمانة، والانضباط التزام، والإتقان هوية"</strong>.</p>
 
-<p>والله ولي التوفيق،،<p>
+<p>والله ولي التوفيق،،</p>
    
             <div class="contact-info">
-                 <div>
-            
-                    <span><strong>رئيس المركز :</strong> سلطان بن علي الوائلي</span>
+                <div>
+                    <span><strong>رئيس المركز:</strong> سلطان بن علي الوائلي</span>
                 </div>
-                 <div>
-                 
-                    <span><strong>إدارة المركز:</strong> علي بن خلفان الغافري</span>
+                <div>
+                    <span><strong>إدارة المركز:</strong> فهد بن خاطر العبري</span>
                 </div>
-                 <div>
-                
-                    <span><strong>إدارة  المركز:</strong> درويش بن خلفان الغافري</span>
+                <div>
+                    <span><strong>إدارة المركز:</strong> سالم اليعقوبي</span>
                 </div>
-                 <div>
-                
-                    <span><strong>إدارة المركز:</strong> عبدالسلام بن سعيد المعمري</span>
+                <div>
+                    <span><strong>إدارة المركز:</strong> عادل بن سعيد المعمري</span>
                 </div>
-                 <div>
-            
-                    <span><strong>إدارة المركز:</strong> سالم بن مسلم الهنائي</span>
+                <div>
+                    <span><strong>إدارة المركز:</strong> محمود بن خلف المنذري</span>
                 </div>
-                 <div>
-                  
-                    <span><strong>إدارة المركز:</strong> سرحان بن سالم الجساسي</span>
-                </div>
-                 <div>
-                 
-                    <span><strong>إدارة المركز:</strong> وليد بن جميل السكيتي</span>
-                </div>
-                 <div>
-                 
-                    <span><strong>إدارة المركز:</strong> أحمد بن عوض المنذري</span>
+                <div>
+                    <span><strong>إدارة المركز:</strong> ياسر النخيلي</span>
                 </div>
                 <div>
                     <i class="fas fa-phone"></i>
-                    <span><strong>هاتف المركز:</strong> 25689749</span>
+                    <span><strong>هاتف المركز:</strong> 95665009</span>
                 </div>
                 <div>
                     <i class="fas fa-envelope"></i>
@@ -878,100 +906,81 @@
             }
         }
 
-        // دالة لتحديث الساعة والتاريخ
+
+        // توقيت سلطنة عمان (UTC+4)، مستقل عن المنطقة الزمنية للجهاز.
+        const examTimeZone = 'Asia/Muscat';
+        const timeFormat = new Intl.DateTimeFormat('en-US', {
+            timeZone: examTimeZone, hour: '2-digit', minute: '2-digit',
+            second: '2-digit', hourCycle: 'h12'
+        });
+        const dateFormat = new Intl.DateTimeFormat('ar-OM', {
+            timeZone: examTimeZone, calendar: 'gregory', weekday: 'long',
+            year: 'numeric', month: 'long', day: 'numeric'
+        });
+
         function updateDateTime() {
             const now = new Date();
-            const timeElement = document.getElementById("currentTime").querySelector("span");
-            const dateElement = document.getElementById("currentDate").querySelector("span");
-            
-            // تنسيق الوقت بنظام 12 ساعة
-            let hours = now.getHours();
-            const ampm = hours >= 12 ? 'م' : 'ص';
-            hours = hours % 12;
-            hours = hours ? hours : 12; // الساعة 0 تصبح 12
-            const minutes = now.getMinutes().toString().padStart(2, '0');
-            const seconds = now.getSeconds().toString().padStart(2, '0');
-            timeElement.textContent = `${hours}:${minutes}:${seconds} ${ampm}`;
-            
-            // تنسيق التاريخ
-            const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-            const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-            
-            const dayName = days[now.getDay()];
-            const day = now.getDate();
-            const month = months[now.getMonth()];
-            const year = now.getFullYear();
-            
-            dateElement.textContent = `${dayName}، ${day} ${month} ${year}`;
+            const parts = Object.fromEntries(timeFormat.formatToParts(now).map(p => [p.type, p.value]));
+            const period = parts.dayPeriod === 'AM' ? 'ص' : 'م';
+            document.getElementById('currentTime').querySelector('span').textContent =
+                parts.hour + ':' + parts.minute + ':' + parts.second + ' ' + period;
+            document.getElementById('currentDate').querySelector('span').textContent = dateFormat.format(now);
         }
 
-        // العد التنازلي للامتحانات
+        // مصدر واحد للتواريخ: البيانات الموجودة في صفوف الجدول.
+        const exams = Array.from(document.querySelectorAll('[data-exam-date]')).map(row => {
+            const date = row.dataset.examDate;
+            return {
+                row,
+                countdown: row.querySelector('.countdown'),
+                start: Date.parse(date + 'T08:00:00+04:00'),
+                end: Date.parse(date + 'T11:00:00+04:00')
+            };
+        });
+
+        function remainingTime(ms, includeDays) {
+            const total = Math.max(0, Math.ceil(ms / 1000));
+            const days = Math.floor(total / 86400);
+            const hours = Math.floor((total % 86400) / 3600);
+            const minutes = Math.floor((total % 3600) / 60);
+            const seconds = total % 60;
+            const pad = n => String(n).padStart(2, '0');
+            return (includeDays && days > 0 ? days + ' يوم ' : '') +
+                pad(hours) + ' س ' + pad(minutes) + ' د ' + pad(seconds) + ' ث';
+        }
+
+        function examState(exam, now) {
+            if (now < exam.start) return 'upcoming';
+            if (now < exam.end) return 'active';
+            return 'finished';
+        }
+
         function updateCountdowns() {
-            const now = new Date();
-            const exams = [
-                { date: new Date(2025, 5, 15, 8, 0, 0), end: new Date(2025, 5, 15, 11, 0, 0), id: 1 },
-                { date: new Date(2025, 5, 16, 8, 0, 0), end: new Date(2025, 5, 16, 11, 0, 0), id: 2 },
-                { date: new Date(2025, 5, 17, 8, 0, 0), end: new Date(2025, 5, 17, 11, 0, 0), id: 3 },
-                { date: new Date(2025, 5, 18, 8, 0, 0), end: new Date(2025, 5, 18, 11, 0, 0), id: 4 },
-                { date: new Date(2025, 5, 19, 8, 0, 0), end: new Date(2025, 5, 19, 11, 0, 0), id: 5 },
-                { date: new Date(2025, 5, 22, 8, 0, 0), end: new Date(2025, 5, 22, 11, 0, 0), id: 6 },
-                { date: new Date(2025, 5, 23, 8, 0, 0), end: new Date(2025, 5, 23, 11, 0, 0), id: 7 },
-                { date: new Date(2025, 5, 24, 8, 0, 0), end: new Date(2025, 5, 24, 11, 0, 0), id: 8 },
-                { date: new Date(2025, 5, 25, 8, 0, 0), end: new Date(2025, 5, 25, 11, 0, 0), id: 9 },
-                { date: new Date(2025, 5, 29, 8, 0, 0), end: new Date(2025, 5, 29, 11, 0, 0), id: 10 }
-            ];
-
-            let activeExam = null;
-            let examInProgress = false;
-
-            exams.forEach(exam => {
-                const countdownElement = document.getElementById(`countdown${exam.id}`);
-                const examRow = document.getElementById(`exam${exam.id}`);
-                
-                // إزالة الفعالية من جميع الصفوف أولاً
-                examRow.classList.remove("exam-active");
-                countdownElement.classList.remove("timer-active");
-
-                if (now < exam.date) {
-                    // قبل موعد الامتحان
-                    const diff = exam.date - now;
-                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-                    
-                    countdownElement.innerHTML = `<i class="fas fa-hourglass-start"></i> يبدأ بعد: ${days} يوم ${hours} س ${minutes} د ${seconds} ث`;
-                } 
-                else if (now >= exam.date && now <= exam.end) {
-                    // أثناء الامتحان
-                    activeExam = exam.id;
-                    examInProgress = true;
-                    const diff = exam.end - now;
-                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-                    
-                    countdownElement.innerHTML = `<i class="fas fa-hourglass-half"></i> الوقت المتبقي: ${hours} س ${minutes} د ${seconds} ث`;
-                    examRow.classList.add("exam-active");
-                    countdownElement.classList.add("timer-active");
-                } 
-                else {
-                    // بعد انتهاء الامتحان
-                    countdownElement.innerHTML = '<i class="fas fa-check-circle"></i> تم الانتهاء من الاختبار';
-                }
-            });
-
-            // إذا لم يكن هناك امتحان نشط، نتحقق من أقرب امتحان قادم
-            if (!examInProgress) {
-                const upcomingExams = exams.filter(exam => now < exam.end);
-                if (upcomingExams.length > 0) {
-                    const nextExam = upcomingExams.reduce((prev, curr) => 
-                        prev.date < curr.date ? prev : curr);
-                    
-                    const nextExamRow = document.getElementById(`exam${nextExam.id}`);
-                    nextExamRow.classList.add("exam-active");
+            const now = Date.now();
+            let active = false;
+            let next = null;
+            for (const exam of exams) {
+                exam.row.classList.remove('exam-active');
+                exam.countdown.classList.remove('timer-active');
+                const state = examState(exam, now);
+                if (state === 'upcoming') {
+                    exam.countdown.classList.remove('exam-ended');
+                    exam.countdown.innerHTML = '<i class="fas fa-hourglass-start" aria-hidden="true"></i> يبدأ بعد: ' +
+                        remainingTime(exam.start - now, true);
+                    if (!next || exam.start < next.start) next = exam;
+                } else if (state === 'active') {
+                    active = true;
+                    exam.row.classList.add('exam-active');
+                    exam.countdown.classList.remove('exam-ended');
+                    exam.countdown.classList.add('timer-active');
+                    exam.countdown.innerHTML = '<i class="fas fa-hourglass-half" aria-hidden="true"></i> الوقت المتبقي: ' +
+                        remainingTime(exam.end - now, false);
+                } else {
+                    exam.countdown.classList.add('exam-ended');
+                    exam.countdown.innerHTML = '<i class="fas fa-check-circle" aria-hidden="true"></i> تم الانتهاء من الاختبار';
                 }
             }
+            if (!active && next) next.row.classList.add('exam-active');
         }
 
         // تحديث الساعة والتاريخ كل ثانية
@@ -992,5 +1001,3 @@
     </script>
 </body>
 </html>
-
-
